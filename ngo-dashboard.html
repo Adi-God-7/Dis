@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relief Agency Dashboard - Health Resource Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">🤝</span>
+                <span>Relief Agency Dashboard</span>
+            </div>
+            <div class="nav-user">
+                <span>Welcome, Relief Coordinator</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="overview-section">
+                <div class="heatmap-card">
+                    <h3>Regional Shortage Heatmap</h3>
+                    <div class="heatmap">
+                        <div class="district critical" data-district="District A">
+                            <span class="district-name">Park Street</span>
+                            <span class="shortage-level">Critical</span>
+                        </div>
+                        <div class="district warning" data-district="District B">
+                            <span class="district-name">New Town</span>
+                            <span class="shortage-level">Warning</span>
+                        </div>
+                        <div class="district good" data-district="District C">
+                            <span class="district-name">Anandapur</span>
+                            <span class="shortage-level">Good</span>
+                        </div>
+                        <div class="district warning" data-district="District D">
+                            <span class="district-name">Adityapur</span>
+                            <span class="shortage-level">Warning</span>
+                        </div>
+                    </div>
+                    <div class="legend">
+                        <span class="legend-item"><span class="color-box critical"></span>Critical</span>
+                        <span class="legend-item"><span class="color-box warning"></span>Warning</span>
+                        <span class="legend-item"><span class="color-box good"></span>Good</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content-wrapper">
+                <div class="left-content">
+                    <div class="requests-section">
+                        <div class="requests-card">
+                            <div class="requests-header">
+                                <h3>Priority Supply Requests</h3>
+                                <div class="sorting-controls">
+                                    <label for="sortBy">Sort by:</label>
+                                    <select id="sortBy" onchange="sortHospitals(this.value)">
+                                        <option value="priority">AI Priority Score</option>
+                                        <option value="distance">Distance</option>
+                                        <option value="severity">Severity</option>
+                                        <option value="availability">Resource Availability</option>
+                                        <option value="utilization">Hospital Utilization</option>
+                                    </select>
+                                    <button onclick="calculatePriorities()" class="calculate-btn">Recalculate Priorities</button>
+                                </div>
+                            </div>
+                            
+                            <div class="requests-list" id="requestsList">
+                                <div class="request-item critical" data-hospital-id="hospital1" data-priority-score="0.92">
+                                    <div class="request-header">
+                                        <span class="hospital-name">City General Hospital</span>
+                                        <div class="priority-info">
+                                            <span class="priority critical">Critical</span>
+                                            <span class="priority-score">Priority: 0.92</span>
+                                        </div>
+                                        <span class="distance">2.5 km</span>
+                                    </div>
+                                    <div class="request-details">
+                                        <p><strong>Need:</strong> 200 Oxygen Cylinders</p>
+                                        <p><strong>Reason:</strong> Current supply will last 6 hours</p>
+                                        <p><strong>Patients affected:</strong> 45 critical patients</p>
+                                        <div class="priority-breakdown">
+                                            <span class="metric">Distance: 0.95</span>
+                                            <span class="metric">Availability: 0.20</span>
+                                            <span class="metric">Capability: 1.0</span>
+                                            <span class="metric">Utilization: 0.85</span>
+                                        </div>
+                                    </div>
+                                    <div class="request-actions">
+                                        <button onclick="allocateSupply('hospital1', 'oxygen', 200)" class="allocate-btn">Allocate Supply</button>
+                                        <button onclick="viewDetails('hospital1')" class="details-btn">View Details</button>
+                                        <button onclick="viewPriorityDetails('hospital1')" class="priority-btn">Priority Details</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="request-item warning" data-hospital-id="hospital2" data-priority-score="0.78">
+                                    <div class="request-header">
+                                        <span class="hospital-name">Regional Medical Center</span>
+                                        <div class="priority-info">
+                                            <span class="priority warning">High</span>
+                                            <span class="priority-score">Priority: 0.78</span>
+                                        </div>
+                                        <span class="distance">5.2 km</span>
+                                    </div>
+                                    <div class="request-details">
+                                        <p><strong>Need:</strong> 5 ICU Beds (Equipment)</p>
+                                        <p><strong>Reason:</strong> Overflow of critical patients</p>
+                                        <p><strong>Patients affected:</strong> 12 patients waiting</p>
+                                        <div class="priority-breakdown">
+                                            <span class="metric">Distance: 0.82</span>
+                                            <span class="metric">Availability: 0.40</span>
+                                            <span class="metric">Capability: 0.9</span>
+                                            <span class="metric">Utilization: 0.70</span>
+                                        </div>
+                                    </div>
+                                    <div class="request-actions">
+                                        <button onclick="allocateSupply('hospital2', 'beds', 5)" class="allocate-btn">Allocate Supply</button>
+                                        <button onclick="viewDetails('hospital2')" class="details-btn">View Details</button>
+                                        <button onclick="viewPriorityDetails('hospital2')" class="priority-btn">Priority Details</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="request-item medium" data-hospital-id="hospital3" data-priority-score="0.65">
+                                    <div class="request-header">
+                                        <span class="hospital-name">Community Health Center</span>
+                                        <div class="priority-info">
+                                            <span class="priority medium">Medium</span>
+                                            <span class="priority-score">Priority: 0.65</span>
+                                        </div>
+                                        <span class="distance">8.1 km</span>
+                                    </div>
+                                    <div class="request-details">
+                                        <p><strong>Need:</strong> 3 Doctors, 8 Nurses</p>
+                                        <p><strong>Reason:</strong> Staff shortage due to illness</p>
+                                        <p><strong>Patients affected:</strong> 200+ outpatients</p>
+                                        <div class="priority-breakdown">
+                                            <span class="metric">Distance: 0.65</span>
+                                            <span class="metric">Availability: 0.80</span>
+                                            <span class="metric">Capability: 0.7</span>
+                                            <span class="metric">Utilization: 0.45</span>
+                                        </div>
+                                    </div>
+                                    <div class="request-actions">
+                                        <button onclick="allocateSupply('hospital3', 'staff', 11)" class="allocate-btn">Allocate Staff</button>
+                                        <button onclick="viewDetails('hospital3')" class="details-btn">View Details</button>
+                                        <button onclick="viewPriorityDetails('hospital3')" class="priority-btn">Priority Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="priority-explanation" id="priorityExplanation" style="display: none;">
+                                <h4>Priority Calculation Formula</h4>
+                                <div class="formula-explanation">
+                                    <p><strong>Final Score = Severity × (w1×Distance + w2×Availability + w3×Capability + w4×(1-Utilization) + w5×Policy)</strong></p>
+                                    <div class="weight-info">
+                                        <span>w1 (Distance): 0.3</span>
+                                        <span>w2 (Availability): 0.25</span>
+                                        <span>w3 (Capability): 0.2</span>
+                                        <span>w4 (Utilization): 0.15</span>
+                                        <span>w5 (Policy): 0.1</span>
+                                    </div>
+                                </div>
+                                <button onclick="togglePriorityExplanation()" class="close-btn">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="allocation-status-section">
+                        <div class="allocation-status-card">
+                            <h3>Current Allocations & Status</h3>
+                            <div class="allocation-status-list">
+                                <div class="allocation-status-item">
+                                    <div class="allocation-header">
+                                        <span class="resource-name">500 Oxygen Cylinders</span>
+                                        <span class="status-badge in-transit">In Transit</span>
+                                    </div>
+                                    <div class="allocation-details">
+                                        <p><strong>Destination:</strong> City General Hospital</p>
+                                        <p><strong>Allocated:</strong> Today, 2:30 PM</p>
+                                        <p><strong>Driver:</strong> Team Alpha</p>
+                                        <p><strong>Contact:</strong> +1-555-0123</p>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button onclick="trackAllocation('alloc1')" class="track-btn">Track Live</button>
+                                        <button onclick="contactDriver('driver1')" class="contact-btn">Contact Driver</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="allocation-status-item">
+                                    <div class="allocation-header">
+                                        <span class="resource-name">10 Ventilators</span>
+                                        <span class="status-badge delivered">Delivered</span>
+                                    </div>
+                                    <div class="allocation-details">
+                                        <p><strong>Destination:</strong> Regional Medical Center</p>
+                                        <p><strong>Delivered:</strong> Today, 1:15 PM</p>
+                                        <p><strong>Received by:</strong> Dr. Sarah Johnson</p>
+                                        <p><strong>Confirmation:</strong> #VNT-2024-001</p>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button onclick="viewReceipt('alloc2')" class="receipt-btn">View Receipt</button>
+                                        <button onclick="markComplete('alloc2')" class="complete-btn">Mark Complete</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="allocation-status-item">
+                                    <div class="allocation-header">
+                                        <span class="resource-name">Medical Team (5 staff)</span>
+                                        <span class="status-badge preparing">Preparing</span>
+                                    </div>
+                                    <div class="allocation-details">
+                                        <p><strong>Destination:</strong> Community Health Center</p>
+                                        <p><strong>Scheduled:</strong> Today, 4:00 PM</p>
+                                        <p><strong>Team Lead:</strong> Dr. Michael Chen</p>
+                                        <p><strong>Specialties:</strong> Emergency, ICU, General</p>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button onclick="contactTeam('team1')" class="contact-btn">Contact Team</button>
+                                        <button onclick="updateSchedule('alloc3')" class="schedule-btn">Update Schedule</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-sidebar">
+                    <div class="tracker-card">
+                        <h3>Live Tracker</h3>
+                        <div class="tracker-list">
+                            <div class="tracker-item">
+                                <div class="tracker-info">
+                                    <span class="resource">500 Oxygen Cylinders</span>
+                                    <span class="destination">→ City General Hospital</span>
+                                </div>
+                                <div class="tracker-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 75%"></div>
+                                    </div>
+                                    <span class="eta">ETA: 45 minutes</span>
+                                </div>
+                                <div class="tracker-status">
+                                    <span class="status-dot in-transit"></span>
+                                    <span class="status-text">In Transit</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-item">
+                                <div class="tracker-info">
+                                    <span class="resource">10 Ventilators</span>
+                                    <span class="destination">→ Regional Medical Center</span>
+                                </div>
+                                <div class="tracker-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span class="eta">Completed</span>
+                                </div>
+                                <div class="tracker-status">
+                                    <span class="status-dot delivered"></span>
+                                    <span class="status-text">Delivered</span>
+                                </div>
+                            </div>
+                            
+                            <div class="tracker-item">
+                                <div class="tracker-info">
+                                    <span class="resource">Medical Team (5 staff)</span>
+                                    <span class="destination">→ Community Health Center</span>
+                                </div>
+                                <div class="tracker-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 25%"></div>
+                                    </div>
+                                    <span class="eta">ETA: 2 hours</span>
+                                </div>
+                                <div class="tracker-status">
+                                    <span class="status-dot preparing"></span>
+                                    <span class="status-text">Preparing</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tracker-stats">
+                            <h4>Today's Summary</h4>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Allocations:</span>
+                                <span class="stat-value">12</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Delivered:</span>
+                                <span class="stat-value">8</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">In Transit:</span>
+                                <span class="stat-value">3</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Preparing:</span>
+                                <span class="stat-value">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="ngo-script.js"></script>
+</body>
+</html>
+
+

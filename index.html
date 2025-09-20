@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper document rendering and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title displayed in browser tab -->
+    <title>Health Resource Allocation - Disaster Management</title>
+    
+    <!-- Link to external CSS stylesheet for styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main container div that wraps all content -->
+    <div class="container">
+        <!-- Main card container - displays health resource allocation login -->
+        <div class="login-card">
+            <!-- Header section containing logo and system title -->
+            <div class="header">
+                <div class="logo">
+                    <!-- Hospital emoji icon for visual branding -->
+                    <div class="logo-icon">🏥</div>
+                    <!-- Main system title -->
+                    <h1>Health Resource Allocation</h1>
+                    <!-- Subtitle describing the system purpose -->
+                    <p>Disaster Management System - Login</p>
+                </div>
+            </div>
+            
+            <!-- Health Resource Allocation section - main login area -->
+            <div id="healthResourceSection" class="health-resource-section">
+                <h2>Select Your Role</h2>
+                
+                <!-- Role selection for existing users -->
+                <div class="role-buttons">
+                    <!-- Hospital Staff role button -->
+                    <button class="role-btn hospital" onclick="selectRole('hospital')">
+                        <div class="role-icon">🏥</div>
+                        <h3>Hospital Staff</h3>
+                        <p>Update resources, raise requests, view supplies</p>
+                    </button>
+                    
+                    <!-- Relief Agency/NGO role button -->
+                    <button class="role-btn ngo" onclick="selectRole('ngo')">
+                        <div class="role-icon">🤝</div>
+                        <h3>Relief Agency / NGO</h3>
+                        <p>View shortages, coordinate supplies, track delivery</p>
+                    </button>
+                    
+                    <!-- General User/Citizen role button -->
+                    <button class="role-btn citizen" onclick="selectRole('citizen')">
+                        <div class="role-icon">👤</div>
+                        <h3>General User</h3>
+                        <p>Find nearest hospitals with available resources</p>
+                    </button>
+                </div>
+                
+                <!-- Login input fields - shown after role selection -->
+                <div id="loginForm" class="login-inputs" style="display: none;">
+                    <!-- ID input field -->
+                    <input type="text" id="userId" placeholder="User ID" required>
+                    <!-- Password input field -->
+                    <input type="password" id="password" placeholder="Password" required>
+                    <!-- Login button -->
+                    <button onclick="login()" class="login-btn">Login</button>
+                </div>
+                
+                <!-- Browse only option - opens citizen.html directly -->
+                <div class="browse-option">
+                    <button class="browse-btn" onclick="window.location.href='citizen-dashboard.html'">
+                        <span class="browse-icon">👁️</span>
+                        <span>Browse Only - View Hospitals</span>
+                    </button>
+                </div>
+                
+                <!-- Stay logout option at bottom in small font -->
+                <div class="stay-logout">
+                    <button class="stay-logout-btn" onclick="window.location.href='citizen.html'">
+                        stay logout
+                    </button>
+                </div>
+                
+                <!-- Registration option -->
+                <div class="registration-option">
+                    <button class="registration-btn" onclick="window.location.href='registration.html'">
+                        Don't have an account? Register here
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to external JavaScript file containing all interactive functionality -->
+    <script src="script.js"></script>
+</body>
+</html>

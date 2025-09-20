@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Hospitals - Health Resource Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="logo-icon">👤</span>
+                <span>Find Available Hospitals</span>
+            </div>
+            <div class="nav-user">
+                <span>Welcome, Citizen</span>
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="search-section">
+                <div class="search-card">
+                    <h3>Find Nearest Hospital</h3>
+                    <div class="search-form">
+                        <input type="text" id="location" placeholder="Enter your location" value="Current Location">
+                        <select id="serviceType">
+                            <option value="all">All Services</option>
+                            <option value="emergency">Emergency Care</option>
+                            <option value="icu">ICU Care</option>
+                            <option value="general">General Treatment</option>
+                            <option value="surgery">Surgery</option>
+                        </select>
+                        <button onclick="searchHospitals()" class="search-btn">Search Hospitals</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hospitals-section">
+                <div class="hospitals-list">
+                    <div class="hospital-card available">
+                        <div class="hospital-header">
+                            <h4>City General Hospital</h4>
+                            <span class="distance">2.5 km away</span>
+                            <span class="availability-status available">Available</span>
+                        </div>
+                        <div class="hospital-info">
+                            <div class="info-row">
+                                <span class="label">Emergency Beds:</span>
+                                <span class="value">12 available</span>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">ICU Beds:</span>
+                                <span class="value">3 available</span>
+                                <span class="status-dot yellow"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">General Beds:</span>
+                                <span class="value">35 available</span>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Oxygen Supply:</span>
+                                <span class="value">Available</span>
+                                <span class="status-dot green"></span>
+                            </div>
+                        </div>
+                        <div class="hospital-actions">
+                            <button onclick="getDirections('hospital1')" class="directions-btn">Get Directions</button>
+                            <button onclick="callHospital('hospital1')" class="call-btn">Call Hospital</button>
+                        </div>
+                    </div>
+                    
+                    <div class="hospital-card limited">
+                        <div class="hospital-header">
+                            <h4>Regional Medical Center</h4>
+                            <span class="distance">5.2 km away</span>
+                            <span class="availability-status limited">Limited</span>
+                        </div>
+                        <div class="hospital-info">
+                            <div class="info-row">
+                                <span class="label">Emergency Beds:</span>
+                                <span class="value">2 available</span>
+                                <span class="status-dot yellow"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">ICU Beds:</span>
+                                <span class="value">0 available</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">General Beds:</span>
+                                <span class="value">8 available</span>
+                                <span class="status-dot yellow"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Oxygen Supply:</span>
+                                <span class="value">Limited</span>
+                                <span class="status-dot yellow"></span>
+                            </div>
+                        </div>
+                        <div class="hospital-actions">
+                            <button onclick="getDirections('hospital2')" class="directions-btn">Get Directions</button>
+                            <button onclick="callHospital('hospital2')" class="call-btn">Call Hospital</button>
+                        </div>
+                    </div>
+                    
+                    <div class="hospital-card unavailable">
+                        <div class="hospital-header">
+                            <h4>Community Health Center</h4>
+                            <span class="distance">8.1 km away</span>
+                            <span class="availability-status unavailable">Full</span>
+                        </div>
+                        <div class="hospital-info">
+                            <div class="info-row">
+                                <span class="label">Emergency Beds:</span>
+                                <span class="value">0 available</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">ICU Beds:</span>
+                                <span class="value">0 available</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">General Beds:</span>
+                                <span class="value">0 available</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Oxygen Supply:</span>
+                                <span class="value">Critical</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                        </div>
+                        <div class="hospital-actions">
+                            <button onclick="getDirections('hospital3')" class="directions-btn" disabled>Get Directions</button>
+                            <button onclick="callHospital('hospital3')" class="call-btn">Call Hospital</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="emergency-section">
+                <div class="emergency-card">
+                    <h3>Emergency Contacts</h3>
+                    <div class="emergency-contacts">
+                        <div class="contact-item">
+                            <span class="contact-icon">🚑</span>
+                            <div class="contact-info">
+                                <span class="contact-name">Emergency Ambulance</span>
+                                <span class="contact-number">108</span>
+                            </div>
+                            <button onclick="callEmergency('108')" class="emergency-call-btn">Call</button>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🏥</span>
+                            <div class="contact-info">
+                                <span class="contact-name">Disaster Helpline</span>
+                                <span class="contact-number">1078</span>
+                            </div>
+                            <button onclick="callEmergency('1078')" class="emergency-call-btn">Call</button>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">⚕️</span>
+                            <div class="contact-info">
+                                <span class="contact-name">Medical Emergency</span>
+                                <span class="contact-number">102</span>
+                            </div>
+                            <button onclick="callEmergency('102')" class="emergency-call-btn">Call</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="citizen-script.js"></script>
+</body>
+</html>

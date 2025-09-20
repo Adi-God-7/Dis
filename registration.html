@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags for proper document rendering and mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page title displayed in browser tab -->
+    <title>Registration - Health Resource Allocation</title>
+    
+    <!-- Link to external CSS stylesheet for styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main container div that wraps all content -->
+    <div class="container">
+        <!-- Main card container for registration -->
+        <div class="login-card">
+            <!-- Header section containing logo and system title -->
+            <div class="header">
+                <div class="logo">
+                    <!-- Hospital emoji icon for visual branding -->
+                    <div class="logo-icon">🏥</div>
+                    <!-- Main system title -->
+                    <h1>Create New Account</h1>
+                    <!-- Subtitle describing the registration purpose -->
+                    <p>Register for Health Resource Allocation System</p>
+                </div>
+            </div>
+            
+            <!-- Registration section - shown by default -->
+            <div id="registrationSection" class="registration-section">
+                <h2>Choose Registration Type</h2>
+                
+                <!-- Registration type selection buttons -->
+                <div class="role-buttons">
+                    <!-- Hospital registration button -->
+                    <button class="role-btn hospital" onclick="showRegistrationForm('hospital')">
+                        <div class="role-icon">🏥</div>
+                        <h3>Register Hospital</h3>
+                        <p>Register your hospital for resource management</p>
+                    </button>
+                    
+                    <!-- NGO/Supplier registration button -->
+                    <button class="role-btn ngo" onclick="showRegistrationForm('ngo')">
+                        <div class="role-icon">🤝</div>
+                        <h3>Register NGO/Supplier</h3>
+                        <p>Register as relief agency or supplier</p>
+                    </button>
+                    
+                    <!-- Citizen registration button -->
+                    <button class="role-btn citizen" onclick="showRegistrationForm('citizen')">
+                        <div class="role-icon">👤</div>
+                        <h3>Register as Citizen</h3>
+                        <p>Create account to access full features</p>
+                    </button>
+                </div>
+                
+                <!-- Already have account option - opens health resource allocation -->
+                <div class="existing-account">
+                    <button class="existing-account-btn" onclick="window.location.href='index.html'">
+                        Already have an account? Login here
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Registration forms for different user types -->
+            <div id="registrationForms" style="display: none;">
+                <!-- Hospital Registration Form -->
+                <div id="hospitalRegForm" class="registration-form" style="display: none;">
+                    <h3>Hospital Registration</h3>
+                    <input type="text" placeholder="Hospital Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="text" placeholder="Location/Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="text" placeholder="License Number" required>
+                    <input type="number" placeholder="Total Beds" required>
+                    <input type="text" placeholder="Specializations" required>
+                    <input type="password" placeholder="Create Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button onclick="registerUser('hospital')" class="register-btn">Register Hospital</button>
+                    <button onclick="showRegistrationSection()" class="back-btn">Back</button>
+                </div>
+                
+                <!-- NGO Registration Form -->
+                <div id="ngoRegForm" class="registration-form" style="display: none;">
+                    <h3>NGO/Supplier Registration</h3>
+                    <input type="text" placeholder="Organization Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="text" placeholder="Organization Type" required>
+                    <input type="text" placeholder="Location/Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Registration Number" required>
+                    <input type="text" placeholder="Services Provided" required>
+                    <input type="password" placeholder="Create Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button onclick="registerUser('ngo')" class="register-btn">Register NGO</button>
+                    <button onclick="showRegistrationSection()" class="back-btn">Back</button>
+                </div>
+                
+                <!-- Citizen Registration Form -->
+                <div id="citizenRegForm" class="registration-form" style="display: none;">
+                    <h3>Citizen Registration</h3>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Location/Address" required>
+                    <input type="date" placeholder="Date of Birth" required>
+                    <input type="text" placeholder="Emergency Contact" required>
+                    <input type="password" placeholder="Create Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button onclick="registerUser('citizen')" class="register-btn">Register</button>
+                    <button onclick="showRegistrationSection()" class="back-btn">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to external JavaScript file containing all interactive functionality -->
+    <script src="registration-script.js"></script>
+</body>
+</html>

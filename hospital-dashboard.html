@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Standard HTML5 document setup with UTF-8 encoding -->
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag for responsive design on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Page title shown in browser tab -->
+    <title>Hospital Dashboard - Health Resource Management</title>
+    <!-- Link to external CSS stylesheet for all styling -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main dashboard container that wraps all content -->
+    <div class="dashboard">
+        <!-- Navigation bar at the top of the dashboard -->
+        <nav class="navbar">
+            <!-- Left side of navbar - brand/logo section -->
+            <div class="nav-brand">
+                <!-- Hospital icon for visual branding -->
+                <span class="logo-icon">🏥</span>
+                <!-- Dashboard title -->
+                <span>Hospital Dashboard</span>
+            </div>
+            
+            <!-- Added Request button in navigation for quick access -->
+            <!-- Center section of navbar - action buttons -->
+            <div class="nav-actions">
+                <!-- Button that scrolls to request section when clicked -->
+                <button onclick="scrollToRequest()" class="nav-request-btn">Request</button>
+            </div>
+            
+            <!-- Right side of navbar - user info and logout -->
+            <div class="nav-user">
+                <!-- Welcome message with user name (would be dynamic in real app) -->
+                <span>Welcome, Dr. Smith</span>
+                <!-- Logout button that calls logout() function -->
+                <button onclick="logout()" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+        
+        <!-- Main content area of the dashboard -->
+        <div class="dashboard-content">
+            <!-- Moved AI alerts to the top of the page for immediate visibility -->
+            <!-- AI Alerts section - critical information displayed prominently -->
+            <div class="alerts-section">
+                <div class="action-card">
+                    <!-- Section title -->
+                    <h3>AI Alerts</h3>
+                    <!-- Container for all alert messages -->
+                    <div class="alerts-list">
+                        <!-- Critical alert - highest priority, red styling -->
+                        <div class="alert critical">
+                            <!-- Warning icon for visual emphasis -->
+                            <span class="alert-icon">⚠️</span>
+                            <!-- Alert content with main message and additional details -->
+                            <div class="alert-content">
+                                <p><strong>Critical:</strong> Oxygen supply will run out in 8 hours</p>
+                                <small>Based on current consumption rate</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Warning alert - medium priority, yellow styling -->
+                        <div class="alert warning">
+                            <!-- Lightning icon for warning -->
+                            <span class="alert-icon">⚡</span>
+                            <div class="alert-content">
+                                <p><strong>Warning:</strong> ICU beds at 60% capacity</p>
+                                <small>Consider preparing overflow areas</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Info alert - low priority, blue styling -->
+                        <div class="alert info">
+                            <!-- Info icon for informational messages -->
+                            <span class="alert-icon">ℹ️</span>
+                            <div class="alert-content">
+                                <p><strong>Info:</strong> Supply delivery expected in 2 hours</p>
+                                <small>200 oxygen cylinders incoming</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics grid - main resource monitoring section -->
+            <div class="stats-grid">
+                <!-- Hospital Beds card - tracks bed availability by type -->
+                <div class="stat-card beds">
+                    <h3>Hospital Beds</h3>
+                    <!-- Container for different bed types -->
+                    <div class="bed-types">
+                        <!-- ICU beds - most critical bed type -->
+                        <div class="bed-item">
+                            <span>ICU Beds</span>
+                            <div class="bed-status">
+                                <!-- Current/Total format for bed count -->
+                                <span class="count">12/20</span>
+                                <!-- Color indicator: green=good, yellow=warning, red=critical -->
+                                <span class="status-indicator yellow"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- General beds - standard hospital beds -->
+                        <div class="bed-item">
+                            <span>General Beds</span>
+                            <div class="bed-status">
+                                <span class="count">45/80</span>
+                                <span class="status-indicator green"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency beds - for urgent cases -->
+                        <div class="bed-item">
+                            <span>Emergency Beds</span>
+                            <div class="bed-status">
+                                <span class="count">3/15</span>
+                                <span class="status-indicator red"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Ventilators - critical care equipment -->
+                        <div class="bed-item">
+                            <span>Ventilators</span>
+                            <div class="bed-status">
+                                <span class="count">2/8</span>
+                                <span class="status-indicator red"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Button to update bed status - calls updateBeds() function -->
+                    <button onclick="updateBeds()" class="update-btn">Update Bed Status</button>
+                </div>
+                
+                <!-- Medicine Stock card - tracks medicine inventory -->
+                <div class="stat-card medicines">
+                    <h3>Medicine Stock</h3>
+                    <!-- Container for different medicine types -->
+                    <div class="medicine-list">
+                        <!-- Oxygen cylinders - critical for respiratory support -->
+                        <div class="medicine-item">
+                            <span>Oxygen Cylinders</span>
+                            <div class="stock-level">
+                                <!-- Current stock count -->
+                                <span class="count">15</span>
+                                <!-- Red indicator shows critical low stock -->
+                                <span class="status-indicator red"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Antibiotics - infection treatment -->
+                        <div class="medicine-item">
+                            <span>Antibiotics</span>
+                            <div class="stock-level">
+                                <span class="count">250</span>
+                                <!-- Green indicator shows adequate stock -->
+                                <span class="status-indicator green"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- IV Fluids - hydration and medication delivery -->
+                        <div class="medicine-item">
+                            <span>IV Fluids</span>
+                            <div class="stock-level">
+                                <span class="count">80</span>
+                                <!-- Yellow indicator shows low but not critical stock -->
+                                <span class="status-indicator yellow"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Vaccines - disease prevention -->
+                        <div class="medicine-item">
+                            <span>Vaccines</span>
+                            <div class="stock-level">
+                                <span class="count">120</span>
+                                <span class="status-indicator green"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Button to update medicine stock - calls updateMedicines() function -->
+                    <button onclick="updateMedicines()" class="update-btn">Update Stock</button>
+                </div>
+                
+                <!-- Staff Availability card - tracks human resources -->
+                <div class="stat-card staff">
+                    <h3>Staff Availability</h3>
+                    <!-- Container for different staff types -->
+                    <div class="staff-list">
+                        <!-- Doctors - medical professionals -->
+                        <div class="staff-item">
+                            <span>Doctors</span>
+                            <div class="staff-count">
+                                <!-- Available/Total format for staff count -->
+                                <span class="count">8/12</span>
+                                <span class="status-indicator yellow"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Nurses - patient care staff -->
+                        <div class="staff-item">
+                            <span>Nurses</span>
+                            <div class="staff-count">
+                                <span class="count">15/25</span>
+                                <span class="status-indicator yellow"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Technicians - equipment and lab specialists -->
+                        <div class="staff-item">
+                            <span>Technicians</span>
+                            <div class="staff-count">
+                                <span class="count">4/6</span>
+                                <span class="status-indicator green"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Volunteers - additional support staff -->
+                        <div class="staff-item">
+                            <span>Volunteers</span>
+                            <div class="staff-count">
+                                <span class="count">12/20</span>
+                                <span class="status-indicator green"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Button to update staff availability - calls updateStaff() function -->
+                    <button onclick="updateStaff()" class="update-btn">Update Staff</button>
+                </div>
+            </div>
+            
+            <!-- Added nearby hospitals section for inter-hospital coordination -->
+            <!-- Nearby Hospitals section - shows resources available at other hospitals -->
+            <div class="nearby-hospitals-section">
+                <div class="action-card">
+                    <h3>Nearby Hospitals - Available Resources</h3>
+                    <!-- Container for list of nearby hospitals -->
+                    <div class="hospitals-list">
+                        <!-- Individual hospital entry with distance and resources -->
+                        <div class="hospital-item">
+                            <!-- Hospital identification and location -->
+                            <div class="hospital-info">
+                                <h4>City General Hospital</h4>
+                                <!-- Distance helps with logistics planning -->
+                                <span class="distance">2.3 km away</span>
+                            </div>
+                            
+                            <!-- Available resources at this hospital -->
+                            <div class="hospital-resources">
+                                <!-- Oxygen availability with status indicator -->
+                                <div class="resource-item">
+                                    <span>Oxygen: 45</span>
+                                    <span class="status-indicator green"></span>
+                                </div>
+                                <!-- ICU bed availability -->
+                                <div class="resource-item">
+                                    <span>ICU Beds: 8</span>
+                                    <span class="status-indicator yellow"></span>
+                                </div>
+                                <!-- Ventilator availability -->
+                                <div class="resource-item">
+                                    <span>Ventilators: 3</span>
+                                    <span class="status-indicator red"></span>
+                                </div>
+                            </div>
+                            <!-- Button to request supplies from this hospital -->
+                            <button onclick="requestFromHospital('city-general')" class="contact-btn">Request Supply</button>
+                        </div>
+                        
+                        <!-- Second hospital entry -->
+                        <div class="hospital-item">
+                            <div class="hospital-info">
+                                <h4>Metro Medical Center</h4>
+                                <span class="distance">4.1 km away</span>
+                            </div>
+                            <div class="hospital-resources">
+                                <div class="resource-item">
+                                    <span>Oxygen: 120</span>
+                                    <span class="status-indicator green"></span>
+                                </div>
+                                <div class="resource-item">
+                                    <span>ICU Beds: 15</span>
+                                    <span class="status-indicator green"></span>
+                                </div>
+                                <div class="resource-item">
+                                    <span>Ventilators: 6</span>
+                                    <span class="status-indicator green"></span>
+                                </div>
+                            </div>
+                            <button onclick="requestFromHospital('metro-medical')" class="contact-btn">Request Supply</button>
+                        </div>
+                        
+                        <!-- Third hospital entry -->
+                        <div class="hospital-item">
+                            <div class="hospital-info">
+                                <h4>Regional Emergency Hospital</h4>
+                                <span class="distance">6.8 km away</span>
+                            </div>
+                            <div class="hospital-resources">
+                                <div class="resource-item">
+                                    <span>Oxygen: 25</span>
+                                    <span class="status-indicator yellow"></span>
+                                </div>
+                                <div class="resource-item">
+                                    <span>ICU Beds: 5</span>
+                                    <span class="status-indicator red"></span>
+                                </div>
+                                <div class="resource-item">
+                                    <span>Ventilators: 2</span>
+                                    <span class="status-indicator red"></span>
+                                </div>
+                            </div>
+                            <button onclick="requestFromHospital('regional-emergency')" class="contact-btn">Request Supply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modified request section to include hospital-to-hospital requests -->
+            <!-- Actions section - request supplies from relief agencies or other hospitals -->
+            <div class="actions-section" id="request-section">
+                <div class="action-card">
+                    <h3>Raise Supply Request</h3>
+                    
+                    <!-- Unified request form that both NGOs and hospitals can see -->
+                    <div class="request-form">
+                        <!-- Dropdown to select type of resource needed -->
+                        <select id="requestType">
+                            <option value="">Select Resource Type</option>
+                            <option value="oxygen">Oxygen Cylinders</option>
+                            <option value="beds">Hospital Beds</option>
+                            <option value="medicines">Medicines</option>
+                            <option value="staff">Medical Staff</option>
+                        </select>
+                        
+                        <!-- Input field for quantity needed -->
+                        <input type="number" id="requestQuantity" placeholder="Quantity needed">
+                        
+                        <!-- Dropdown to select urgency level -->
+                        <select id="urgency">
+                            <option value="low">Low Priority</option>
+                            <option value="medium">Medium Priority</option>
+                            <option value="high">High Priority</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                        
+                        <!-- Text area for additional information -->
+                        <textarea id="requestNotes" placeholder="Additional notes..."></textarea>
+                        
+                        <!-- Single submit button for unified request system -->
+                        <!-- Submit button sends request to both NGOs and hospitals -->
+                        <button onclick="raiseUnifiedRequest()" class="request-btn">Send Request</button>
+                    </div>
+                </div>
+                
+                <!-- Section to view and respond to requests from other hospitals -->
+                <div class="action-card">
+                    <h3>Requests from Other Hospitals</h3>
+                    <!-- Container for incoming requests from other hospitals -->
+                    <div class="incoming-requests">
+                        <!-- Sample request from another hospital -->
+                        <div class="request-item">
+                            <!-- Hospital making the request -->
+                            <div class="request-header">
+                                <h4>City General Hospital</h4>
+                                <!-- Distance and urgency information -->
+                                <span class="request-meta">2.3 km away • High Priority</span>
+                            </div>
+                            
+                            <!-- Details of what they're requesting -->
+                            <div class="request-details">
+                                <p><strong>Requesting:</strong> 50 Oxygen Cylinders</p>
+                                <p><strong>Notes:</strong> Emergency situation, running low on oxygen supply</p>
+                                <p><strong>Time:</strong> 2 hours ago</p>
+                            </div>
+                            
+                            <!-- Action buttons to respond to the request -->
+                            <div class="request-actions">
+                                <!-- Button to supply the requested resources -->
+                                <button onclick="supplyToHospital('city-general', 'oxygen', 50)" class="supply-btn">Supply Resources</button>
+                                <!-- Button to decline the request -->
+                                <button onclick="declineRequest('city-general-req-1')" class="decline-btn">Cannot Supply</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Another sample request -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <h4>Metro Medical Center</h4>
+                                <span class="request-meta">4.1 km away • Critical</span>
+                            </div>
+                            <div class="request-details">
+                                <p><strong>Requesting:</strong> 2 Ventilators</p>
+                                <p><strong>Notes:</strong> Critical patients need immediate ventilator support</p>
+                                <p><strong>Time:</strong> 30 minutes ago</p>
+                            </div>
+                            <div class="request-actions">
+                                <button onclick="supplyToHospital('metro-medical', 'ventilators', 2)" class="supply-btn">Supply Resources</button>
+                                <button onclick="declineRequest('metro-medical-req-1')" class="decline-btn">Cannot Supply</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Third sample request -->
+                        <div class="request-item">
+                            <div class="request-header">
+                                <h4>Regional Emergency Hospital</h4>
+                                <span class="request-meta">6.8 km away • Medium Priority</span>
+                            </div>
+                            <div class="request-details">
+                                <p><strong>Requesting:</strong> 3 Doctors (Emergency Medicine)</p>
+                                <p><strong>Notes:</strong> Need additional medical staff for disaster response</p>
+                                <p><strong>Time:</strong> 1 hour ago</p>
+                            </div>
+                            <div class="request-actions">
+                                <button onclick="supplyToHospital('regional-emergency', 'doctors', 3)" class="supply-btn">Supply Resources</button>
+                                <button onclick="declineRequest('regional-emergency-req-1')" class="decline-btn">Cannot Supply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Link to external JavaScript file containing all interactive functionality -->
+    <script src="hospital-script.js"></script>
+</body>
+</html>
+
+
+
